@@ -1,0 +1,113 @@
+---
+layout: default
+---
+<div class="post">
+  <header class="post-header about-heading">
+    <h1 class="post-title">
+      {% if site.title == 'blank' %}
+        <span>{{ site.first_name }}</span> {{ site.middle_name }}
+        {{ site.last_name }}
+      {% else %}
+        {{ site.title }}
+      {% endif %}
+    </h1>
+    <p class="desc">{{ page.subtitle }}</p>
+  </header>
+
+  <article>
+    {% if page.profile %}
+      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
+        {% if page.profile.image %}
+          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          {% if page.profile.image_circular %}
+            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+          {% else %}
+            {% assign profile_image_class = 'img-fluid z-depth-1
+      rounded' %}
+          {% endif %}
+          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
+      30vw, 95vw"{% endcapture %}
+          {%
+            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt="Anna Honeycutt"
+            cache_bust=true
+          %}
+        {% endif %}
+        {% if page.url == '/' %}
+          <style>
+            @media (min-width: 768px) {
+              .about-heading {max-width:66%;}
+              .profile.float-right {margin-top:-4rem;}
+            }
+            .profile figure {margin-bottom:.65rem;}
+            .profile .profile-contact {font:400 1rem/1.45 system-ui,sans-serif;text-align:left;color:var(--global-text-color);margin:.65rem 0 .6rem;}
+            .profile-contact .profile-name {font-size:1.3rem;font-weight:700;margin-bottom:.45rem;}
+            .profile-contact .profile-links {display:grid;gap:.5rem;margin-top:.85rem;}
+            .profile-contact .profile-links > * {display:flex;align-items:center;gap:.55rem;color:inherit;}
+            .profile-contact .profile-links a:hover {color:var(--global-theme-color);text-decoration:underline;}
+            .profile-contact i {width:1.1em;text-align:center;}
+            .profile-contact .fa-linkedin {color:#368bc2;}
+          </style>
+          <div class="profile-contact">
+            <div class="profile-name">{{ site.first_name }} {{ site.last_name }}</div>
+            <div><a href="https://physics.illinois.edu/people/directory/profile/annagh2" style="color: inherit">Ph.D. Candidate at UIUC</a>.</div>
+            <div class="profile-links">
+              <div><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Champaign, IL</div>
+              <a href="mailto:{{ site.data.socials.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
+              <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+              <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid | escape }}"><i class="fa-brands fa-google" aria-hidden="true"></i>Google Scholar</a>
+            </div>
+          </div>
+        {% endif %}
+        {% if page.profile.more_info %}
+          <div class="more-info">{{ page.profile.more_info }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="clearfix">{{ content }}</div>
+
+    <!-- News -->
+    {% if page.announcements and page.announcements.enabled %}
+      <h2>
+        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
+      </h2>
+      {% include news.liquid limit=true %}
+      {% if page.announcements.limit and site.news.size > page.announcements.limit %}
+        <p style="margin:.5rem 0 1.5rem"><a href="{{ '/news/' | relative_url }}" style="font-size:.92rem;color:var(--anna-link-accent)">View all news <span aria-hidden="true">→</span></a></p>
+      {% endif %}
+    {% endif %}
+
+    <!-- Latest posts -->
+    {% if page.latest_posts and page.latest_posts.enabled %}
+      <h2>
+        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest Posts</a>
+      </h2>
+      {% include latest_posts.liquid %}
+    {% endif %}
+
+    <!-- Selected papers -->
+    {% if page.selected_papers %}
+      <h2>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
+      </h2>
+      {% include selected_papers.liquid %}
+    {% endif %}
+
+    <!-- Social -->
+    {% if page.social %}
+      <div class="social">
+        <div class="contact-icons">{% social_links %}</div>
+
+        <div class="contact-note">{{ site.contact_note }}</div>
+      </div>
+    {% endif %}
+
+    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
+      {% if site.plugins contains 'al_newsletter' %}
+        {% include plugins/al_newsletter_form_center_margin.liquid %}
+      {% else %}
+        {% include newsletter.liquid center=true %}
+      {% endif %}
+    {% endif %}
+  </article>
+</div>

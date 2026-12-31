@@ -1,0 +1,68 @@
+<section id="local-game" aria-label="Quantum state discrimination experiment">
+<style>
+#local-game{max-width:36rem;overflow:hidden;margin:1.5rem 0;padding:clamp(12px,3vw,22px);background:#f6f9fc;color:#18334b;border:1px solid #d7e2ec;border-radius:14px;font:15px/1.45 system-ui,sans-serif}
+#local-game .topline,#local-game .labs,#local-game .states{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#local-game .topline{font-weight:650;font-size:17px}
+#local-game .states{margin:14px 0;position:relative}
+#local-game .states button{position:static;color:#18334b;padding:0;flex:1;text-align:center;white-space:nowrap;font:clamp(14px,4.2vw,21px)/2 Georgia,serif;background:white;border:1px solid #ccd9e4;border-radius:7px}
+#local-game .states .excluded{color:#858c94;background:#e6e9ed;border-color:#dce0e4}
+#local-game .states .chosen{background:#193951;color:white}
+#local-game .lab{flex:1;text-align:center;padding:12px 0;border-radius:10px;background:#dfeefa;color:#214e79}
+#local-game .lab:last-child{background:#d9f1eb;color:#14584e}
+#local-game .lab b{display:block;font-size:17px}
+#local-game .lab svg{display:block;width:48px;margin:7px auto}
+#local-game .lab output{display:block;font:14px/1.5 system-ui;color:inherit}
+#local-game .wire{width:20%;text-align:center;font-size:13px;font-weight:600;color:#506780}
+#local-game .wire svg{display:block;width:100%;margin:5px 0}
+#local-game .wire.sent{color:#146c61}
+#local-game .sent path{stroke-dasharray:100;animation:signal .45s ease-out}
+@keyframes signal{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+#local-game .note{margin:14px 0;min-height:3em}
+#local-game button{cursor:pointer;border:0;border-radius:7px;background:#193951;color:white;font:600 14px/1.4 system-ui;padding:11px 8px;flex:1}
+#local-game button:hover{background:#285e83}
+#local-game button:focus-visible{outline:3px solid #b45a10;outline-offset:2px}
+#local-game .reset{flex:none;background:transparent;color:#355b77;font-size:13px;padding:4px}
+#local-game .actions{display:flex;gap:8px}
+#local-game [hidden]{display:none}
+#local-game details{margin-top:12px;font-size:14px}
+#local-game summary{cursor:pointer;color:#315979}
+@media(prefers-reduced-motion:reduce){#local-game .sent path{animation:none}}
+#local-game #protocol button[aria-pressed="false"]{background:#e3ebf2;color:#193951}
+#local-game #protocol button{padding:7px 3px}
+#local-game .states button:is(:hover,:focus-visible,.open){outline:2px solid #427aa3;outline-offset:1px}
+#local-game .states .expansion{display:none;position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);z-index:5;pointer-events:none;align-items:center;gap:.4em;background:#fff;color:#10283e;border:1px solid #a8bdce;border-radius:9px;box-shadow:0 4px 12px #13355030;padding:.65em .85em;font:clamp(14px,3.8vw,20px)/1.3 "Times New Roman",serif;white-space:nowrap}
+#local-game .states button:is(:hover,:focus-visible,.open):not(.dismissed) .expansion{display:flex}
+#local-game .states .expansion, #local-game .states .expansion *{color:#10283e!important;opacity:1}
+#local-game .expansion sup{position:static;vertical-align:super;font-size:.6em;line-height:0;margin-right:.13em}
+#local-game .fraction{display:grid;text-align:center;gap:.15em}
+#local-game .numerator{border-bottom:1px solid currentColor;padding:0 .18em .23em}
+@media(max-width:420px){#local-game .states .expansion{flex-direction:column;gap:.1em;padding:.5em 1em}}
+</style>
+<div class="topline">Which Bell state was sent?<button class="reset" type="button">Reset ↺</button></div>
+<div class="actions" style="margin-top:12px" role="group" aria-label="Choose a measurement protocol" id="protocol">
+<button type="button" aria-pressed="true">Global</button>
+<button type="button" aria-pressed="false">LOCC</button>
+</div>
+<div class="states" aria-label="Possible Bell states"><button type="button" aria-label="|Φ⁺⟩ᴬᴮ = (|0⟩ᴬ|0⟩ᴮ + |1⟩ᴬ|1⟩ᴮ) / √2"><span class="ket">|Φ⁺⟩ᴬᴮ</span><span class="expansion" aria-hidden="true"><span>|Φ⁺⟩<sup>AB</sup> =</span><span class="fraction"><span class="numerator">|0⟩<sup>A</sup>|0⟩<sup>B</sup> + |1⟩<sup>A</sup>|1⟩<sup>B</sup></span><span>√2</span></span></span></button><button type="button" aria-label="|Φ⁻⟩ᴬᴮ = (|0⟩ᴬ|0⟩ᴮ − |1⟩ᴬ|1⟩ᴮ) / √2"><span class="ket">|Φ⁻⟩ᴬᴮ</span><span class="expansion" aria-hidden="true"><span>|Φ⁻⟩<sup>AB</sup> =</span><span class="fraction"><span class="numerator">|0⟩<sup>A</sup>|0⟩<sup>B</sup> − |1⟩<sup>A</sup>|1⟩<sup>B</sup></span><span>√2</span></span></span></button><button type="button" aria-label="|Ψ⁺⟩ᴬᴮ = (|0⟩ᴬ|1⟩ᴮ + |1⟩ᴬ|0⟩ᴮ) / √2"><span class="ket">|Ψ⁺⟩ᴬᴮ</span><span class="expansion" aria-hidden="true"><span>|Ψ⁺⟩<sup>AB</sup> =</span><span class="fraction"><span class="numerator">|0⟩<sup>A</sup>|1⟩<sup>B</sup> + |1⟩<sup>A</sup>|0⟩<sup>B</sup></span><span>√2</span></span></span></button><button type="button" aria-label="|Ψ⁻⟩ᴬᴮ = (|0⟩ᴬ|1⟩ᴮ − |1⟩ᴬ|0⟩ᴮ) / √2"><span class="ket">|Ψ⁻⟩ᴬᴮ</span><span class="expansion" aria-hidden="true"><span>|Ψ⁻⟩<sup>AB</sup> =</span><span class="fraction"><span class="numerator">|0⟩<sup>A</sup>|1⟩<sup>B</sup> − |1⟩<sup>A</sup>|0⟩<sup>B</sup></span><span>√2</span></span></span></button></div>
+<div class="lab joint" style="background:linear-gradient(105deg,#dfeefa,#d9f1eb);color:#193951">
+<b>Joint measurement</b>
+<svg viewBox="0 0 78 36" aria-hidden="true" style="width:78px">
+<circle cx="28" cy="18" r="16" fill="#86b8e1"/><circle cx="50" cy="18" r="16" fill="#5cc4b0" fill-opacity=".8"/>
+<g text-anchor="middle" fill="#163650" font-size="15" font-weight="600"><text x="25" y="23">A</text><text x="53" y="23">B</text></g></svg>
+<output>Waiting for both qubits</output></div>
+<div class="labs" hidden>
+<div class="lab"><b>Alice</b><svg viewBox="0 0 54 34" aria-hidden="true"><path d="M3 29a24 24 0 0 1 48 0" fill="white" stroke="currentColor" stroke-width="2.5"/><path class="needle" d="M27 29V10" stroke="currentColor" stroke-width="3"/><circle cx="27" cy="29" r="3" fill="currentColor"/></svg><output>Waiting</output></div>
+<div class="wire"><span>1 bit</span><svg viewBox="0 0 100 16" aria-hidden="true"><path d="M2 8H96M86 1L96 8 86 15" stroke="currentColor" stroke-width="3" fill="none"/></svg></div>
+<div class="lab"><b>Bob</b><svg viewBox="0 0 54 34" aria-hidden="true"><path d="M3 29a24 24 0 0 1 48 0" fill="white" stroke="currentColor" stroke-width="2.5"/><path class="needle" d="M27 29V10" stroke="currentColor" stroke-width="3"/><circle cx="27" cy="29" r="3" fill="currentColor"/></svg><output>Waiting</output></div>
+</div>
+<div class="note" aria-live="polite"></div>
+<div class="actions"><button type="button"></button><button type="button" hidden></button></div>
+<details id="bell-help" hidden><summary>Why do they still have to guess?</summary>
+Alice and Bob share a two-qubit state, with each holding one qubit. When they measure their qubits the same way and compare results, they can narrow four possibilities down to two. Then it’s a coin flip.
+<p style="margin:8px 0">Even with the best strategy, they can only get it right half the time by measuring separately and sharing their results. If they could measure both qubits together, they could get it right every time.</p>
+</details>
+<details id="global-help"><summary>Why can they tell every time?</summary>Each qubit lives in a two-dimensional space, ℂ². Together, the two qubits live in the four-dimensional space ℂ² ⊗ ℂ². The four Bell states form an orthonormal basis of this space.
+<p style="margin:8px 0">A joint measurement in the Bell basis has one outcome for each state. Because the states are mutually orthogonal, each gives its own outcome with certainty.</p>
+</details>
+<script src="{{ '/assets/js/local-game.js?v=10' | relative_url }}" defer></script>
+</section>

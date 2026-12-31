@@ -1,0 +1,60 @@
+<section id="mask-lab" aria-label="Interactive channel masking experiment">
+<style>
+#mask-lab{max-width:44rem;margin:2rem auto;padding:clamp(14px,3vw,24px);background:#f6f9fc;color:#18334b;border:1px solid #d7e2ec;border-radius:14px;font:15px/1.5 system-ui,sans-serif}
+#mask-lab h3{font:650 1.2rem/1.3 system-ui;margin:0 0 .6rem;color:inherit}
+#mask-lab p{margin:0 0 .95rem}
+#mask-lab .choices,#mask-lab .views{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#mask-lab .math{font:450 1.3rem/1.65 system-ui,sans-serif;text-align:center;margin:0 0 14px}
+#mask-lab button{border:0;background:#193951;color:white;border-radius:7px;cursor:pointer;padding:11px;width:100%;font:600 14px system-ui}
+#mask-lab button:hover{background:#285e83}
+#mask-lab [hidden]{display:none}
+#mask-lab .view{padding:12px;border-radius:9px;background:#dfecfa;color:#214e79;--bar:#35699e}
+#mask-lab .view:last-child{background:#dff2ee;color:#14584e;--bar:#22786a}
+#mask-lab .view b{font-size:17px}
+#mask-lab .result{margin:16px 0 6px;font-weight:700}
+#mask-lab details{margin-top:14px;font-size:14px}
+#mask-lab summary{cursor:pointer;color:#315979;font-weight:600}
+@media(max-width:520px){#mask-lab .choices{grid-template-columns:1fr;gap:0}#mask-lab .view{padding:8px}#mask-lab .reading{font-size:12px;flex-wrap:wrap}}
+#mask-lab button[aria-pressed="false"]{background:#e1e9f0;color:#193951}
+#mask-lab .view{text-align:center}
+#mask-lab .math{margin:14px 0}
+
+#mask-lab .equations{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+#mask-lab .view .math{font-size:clamp(1.1rem,2.5vw,1.3rem);margin:8px 0}
+#mask-lab .view small{display:block;margin-top:12px;font:500 14px system-ui}
+#mask-lab .view{min-width:0}
+@media(max-width:520px){#mask-lab .choices{grid-template-columns:1fr 1fr;gap:8px}#mask-lab .views{gap:5px}#mask-lab .view{padding:8px 1px}#mask-lab .view .matrix{gap:3px .35em;padding:3px .35em}}
+#mask-lab .topline{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#mask-lab .reset{background:transparent;color:#355b77;font-size:13px;padding:4px;width:auto;white-space:nowrap}
+#mask-lab .reset:hover{text-decoration:underline}
+#mask-lab .input-state{font-size:clamp(1rem,3.6vw,1.3rem);white-space:nowrap;overflow-x:auto;padding:4px 0}
+#mask-lab .comparison{border-top:1px solid currentColor;padding-top:10px;margin-top:12px;font:450 1.4rem system-ui,sans-serif}
+#mask-lab .rho-label{display:inline-grid;grid-template-columns:auto auto;vertical-align:middle;line-height:1}
+#mask-lab .rho-label i{grid-row:1/3;align-self:center;font-style:normal}
+#mask-lab .rho-label :is(sub,sup){font-size:.875rem;position:static;line-height:1.1;text-align:left}
+#mask-lab .ket-term{white-space:nowrap}
+@media(max-width:580px){#mask-lab .views{grid-template-columns:1fr}}
+</style>
+<div class="topline"><h3>Can you mask a phase flip?</h3><button type="button" class="reset">Reset ↺</button></div>
+<p>Can you hide the difference between the <strong>identity</strong> and a <strong>phase flip (Z)</strong> for every input with a masker <strong>M</strong>?</p>
+<div id="masker-label" style="font-weight:600;margin-bottom:.5rem">Choose a masker</div>
+<div class="choices" role="group" aria-labelledby="masker-label">
+<button type="button" aria-pressed="false">X basis</button>
+<button type="button" aria-pressed="false">Z basis</button>
+</div>
+<div class="selection" aria-live="polite" hidden>
+<div class="math equations"></div>
+<div class="math input-state">Input ρ = p|0⟩⟨0| + (1 − p)|1⟩⟨1| + c|0⟩⟨1| + c<sup>∗</sup>|1⟩⟨0|</div>
+<button type="button" class="apply">Apply masker</button>
+</div>
+<div class="results" aria-live="polite" hidden>
+<p class="definition"></p>
+<div class="views">
+<div class="view"><b>Alice · ρ<sub>A</sub></b></div>
+<div class="view"><b>Bob · ρ<sub>B</sub></b></div>
+</div>
+<div class="result"></div>
+<p class="reason"></p>
+</div>
+<script src="{{ '/assets/js/masking.js?v=10' | relative_url }}" defer></script>
+</section>
